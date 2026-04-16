@@ -1,3 +1,4 @@
+// LOGIN
 function login() {
     let user = document.getElementById("username").value;
     let pass = document.getElementById("password").value;
@@ -10,17 +11,40 @@ function login() {
     }
 }
 
+// LOGOUT
 function logout() {
+    localStorage.removeItem("user");
     window.location.href = "index.html";
 }
 
-/* Section switching */
+// LOAD USER + AUTH CHECK
+window.onload = function () {
+    let user = localStorage.getItem("user");
+
+    // If on dashboard and no login → redirect
+    if (window.location.pathname.includes("dashboard.html") && !user) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    // If elements exist, update UI safely
+    let welcomeText = document.getElementById("welcomeText");
+    let profileName = document.getElementById("profileName");
+
+    if (user && welcomeText) {
+        welcomeText.innerText = "Welcome " + user + " 👋";
+    }
+
+    if (user && profileName) {
+        profileName.innerText = user;
+    }
+};
+
+// SECTION SWITCH
 function showSection(sectionId) {
     let sections = document.querySelectorAll(".section");
 
-    sections.forEach(sec => {
-        sec.classList.remove("active");
-    });
+    sections.forEach(sec => sec.classList.remove("active"));
 
     document.getElementById(sectionId).classList.add("active");
 
@@ -29,16 +53,7 @@ function showSection(sectionId) {
     }
 }
 
-/* Load username */
-window.onload = function () {
-    let user = localStorage.getItem("user");
-    if (user) {
-        document.getElementById("welcomeText").innerText = "Welcome " + user + " 👋";
-        document.getElementById("profileName").innerText = user;
-    }
-};
-
-/* Chart */
+// CHART
 let chartCreated = false;
 
 function loadChart() {

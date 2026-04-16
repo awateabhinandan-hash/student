@@ -1,16 +1,18 @@
 body {
     margin: 0;
     font-family: Arial;
+    background: #ecf0f1;
 }
 
 /* Login */
 .login-container {
     background: white;
-    padding: 20px;
-    margin: 100px auto;
-    width: 300px;
+    padding: 25px;
+    margin: 120px auto;
+    width: 320px;
     text-align: center;
     border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
 input {
@@ -25,6 +27,7 @@ button {
     background: blue;
     color: white;
     border: none;
+    cursor: pointer;
 }
 
 /* Layout */
@@ -32,6 +35,7 @@ button {
     display: flex;
 }
 
+/* Sidebar */
 .sidebar {
     width: 200px;
     height: 100vh;
@@ -40,19 +44,14 @@ button {
     padding: 20px;
 }
 
-.sidebar ul {
-    list-style: none;
-    padding: 0;
-}
-
 .sidebar li {
     margin: 15px 0;
     cursor: pointer;
 }
 
+/* Main */
 .main {
     flex: 1;
-    background: #ecf0f1;
 }
 
 /* Navbar */
